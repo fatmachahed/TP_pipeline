@@ -40,6 +40,7 @@ class CSVProducer:
         """
         with open(self.csv_path, 'r') as f:
             for line in f:
+                print("--> Producer")
                 print(line)
                 self.q.put(line)
                 time.sleep(0.5)

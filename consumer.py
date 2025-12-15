@@ -23,6 +23,8 @@ class Consumer:
         """
         self.q = q
         self.running_total=0.0
+        self.count=0
+        self.somme=0
         
         
         
@@ -38,8 +40,11 @@ class Consumer:
         """
         while True:
             event = self.q.get()
+            print("--> Consumer")
             print(event)
             self.process(event)
+            print("Treated number of lines",self.count)
+            print("Sum of amounts:", self.somme)
             
     
 
@@ -60,7 +65,8 @@ class Consumer:
         try:
             transaction_id, user_id, amount, timestamp = event.split(",")
             amount = float(amount)
-            print(event)
+            self.count+=1
+            self.somme+=amount
         except ValueError:
             print("format invalid")
 
