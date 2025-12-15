@@ -13,6 +13,8 @@ from queue import Queue
 
 class CSVProducer:
     def __init__(self, csv_path, q, delay=1.0):
+        self.csv_path= csv_path
+        self.q=q
         """
         PARAMETERS:
         - csv_path : path to the CSV file (str)
@@ -21,6 +23,8 @@ class CSVProducer:
 
        TODO : Implement the __init__ method to initialize the producer.
        """
+
+       
     def start(self):
         """
         This method should:
@@ -34,7 +38,11 @@ class CSVProducer:
         - Implement the streaming behavior.
         - Optional: Add random jitter to simulate irregular network delays.
         """
-      
+        with open(self.csv_path, 'r') as f:
+            for line in f:
+                print(line)
+                self.q.put(line)
+                time.sleep(0.5)
 
 
 # Debugging test

@@ -21,6 +21,10 @@ class Consumer:
         - Initialize any state variables you may want later,
           e.g. a running total for stateful computations.
         """
+        self.q = q
+        self.running_total=0.0
+        
+        
         
 
     def start(self):
@@ -32,6 +36,11 @@ class Consumer:
         - Print the event received.
         - Pass it to the process() function.
         """
+        while True:
+            event = self.q.get()
+            print(event)
+            self.process(event)
+            
     
 
     def process(self, event):
@@ -42,6 +51,19 @@ class Consumer:
         - Implement optional filtering conditions.
         - Update any state (example: running total).
         """
+        
+        time.sleep(0.5)
+        
+        if event.startswith("transaction_id"):
+            print("Header ignored")
+            return
+        try:
+            transaction_id, user_id, amount, timestamp = event.split(",")
+            amount = float(amount)
+            print(event)
+        except ValueError:
+            print("format invalid")
+
    
 
 # Debugging test
