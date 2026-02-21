@@ -40,11 +40,15 @@ class Consumer:
         """
         while True:
             event = self.q.get()
+            if event is None:
+                print("No more events. Consumer stopping.")
+                break
             print("--> Consumer")
             print(event)
             self.process(event)
             print("Treated number of lines",self.count)
             print("Sum of amounts:", self.somme)
+            
             
     
 

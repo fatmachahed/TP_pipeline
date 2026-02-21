@@ -31,6 +31,8 @@ def main():
     consumer_thread=threading.Thread(target=C.start)
     producer_thread.start()
     consumer_thread.start()
+    producer_thread.join()
+    consumer_thread.join()
 
 
 if __name__ == "__main__":

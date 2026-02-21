@@ -15,6 +15,7 @@ class CSVProducer:
     def __init__(self, csv_path, q, delay=1.0):
         self.csv_path= csv_path
         self.q=q
+        self.delay=delay
         """
         PARAMETERS:
         - csv_path : path to the CSV file (str)
@@ -43,7 +44,9 @@ class CSVProducer:
                 print("--> Producer")
                 print(line)
                 self.q.put(line)
-                time.sleep(0.5)
+                time.sleep(self.delay)
+        # Signal de fin
+        self.q.put(None)
 
 
 # Debugging test
